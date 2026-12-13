@@ -3,84 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Download</title>
+<title>Ran Digital (RND) – Official Presentation PDF</title>
+<meta name="description" content="Download the official Ran Digital (RND) presentation – staking plans, referral network, rank rewards, Lifetime Royalty, RND DEX, RND Gaming and roadmap.">
+
+<!-- Link preview: Telegram / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ran Digital (RND)">
+<meta property="og:title" content="Ran Digital (RND) – Official Presentation 2026">
+<meta property="og:description" content="Tap to download the official RND presentation PDF.">
+<meta property="og:url" content="https://rndrandigital.com/pdf.html">
+<meta property="og:image" content="https://rndrandigital.com/rnd-pdf-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Link preview: X (Twitter) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ran Digital (RND) – Official Presentation 2026">
+<meta name="twitter:description" content="Tap to download the official RND presentation PDF.">
+<meta name="twitter:image" content="https://rndrandigital.com/rnd-pdf-cover.jpg">
 
 <style>
-body{
-    margin:0;
-    background:#000;
-    color:#fff;
-    font-family:Arial,sans-serif;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
-.box{
-    text-align:center;
-}
-h2{
-    font-size:32px;
-    margin-bottom:20px;
-}
-p{
-    color:#aaa;
-}
-a{
-    display:inline-block;
-    margin-top:25px;
-    padding:14px 35px;
-    background:#18c964;
-    color:#fff;
-    text-decoration:none;
-    border-radius:8px;
-    font-size:20px;
-    font-weight:bold;
-}
-a:hover{
-    background:#13a653;
-}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 0%,#1f3a08 0%,#060a03 60%,#000 100%);color:#fff;font-family:Arial,Helvetica,sans-serif}
+.box{width:100%;max-width:440px;text-align:center;padding:34px 26px;border-radius:24px;
+  background:rgba(10,20,4,.85);border:1.5px solid rgba(163,230,53,.55);box-shadow:0 0 50px rgba(163,230,53,.18)}
+.icon{width:84px;height:104px;margin:0 auto 18px;border-radius:14px;background:linear-gradient(160deg,#a3e635,#4d7c0f);
+  color:#0a1404;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font-weight:900;letter-spacing:2px;font-size:18px;
+  box-shadow:0 10px 26px rgba(163,230,53,.35);position:relative}
+.icon:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 24px 24px 0;border-color:transparent #060a03 #d9f99d transparent;border-radius:0 14px 0 4px}
+.tag{display:inline-block;background:#fbbf24;color:#0a1404;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:5px 12px;border-radius:99px}
+h1{font-size:25px;margin:14px 0 6px;line-height:1.25}
+h1 span{color:#a3e635}
+p{color:#cbd5c0;line-height:1.55;margin:0 0 6px;font-size:15px}
+.status{margin:18px 0;font-weight:700;color:#a3e635;font-size:15px;min-height:20px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(163,230,53,.3);border-top-color:#a3e635;border-radius:50%;
+  animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;margin-top:12px}
+.dl{background:linear-gradient(135deg,#a3e635,#65a30d);color:#0a1404;box-shadow:0 8px 22px rgba(163,230,53,.35)}
+.vw{border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.meta{margin-top:18px;font-size:13px;color:#94a38a}
 </style>
-
-<script>
-
-window.onload=function(){
-
-    const file="/RanDigital.pdf";
-
-    const link=document.createElement("a");
-
-    link.href=file;
-
-    link.download="RanDigital.pdf";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    document.body.removeChild(link);
-
-};
-
-</script>
-
 </head>
-
 <body>
-
 <div class="box">
+  <div class="icon">PDF</div>
+  <span class="tag">OFFICIAL • 2026</span>
+  <h1>Ran Digital <span>(RND)</span><br>Presentation</h1>
+  <p>Staking plans • Referral network • Rank rewards • Lifetime Royalty • DEX • Gaming • Roadmap</p>
 
-<h2>Preparing PDF...</h2>
+  <div class="status" id="status"><span class="spin"></span>Your download is starting…</div>
 
-<p>If download doesn't start automatically,<br>click the button below.</p>
+  <a class="btn dl" id="dl" href="RanDigital-.pdf" download="RanDigital-RND-Presentation-2026.pdf">⬇ Download PDF</a>
+  <a class="btn vw" href="RanDigital-.pdf" target="_blank" rel="noopener">👁 View Online</a>
 
-<a href="/RanDigital.pdf" download>
-
-DOWNLOAD PDF
-
-</a>
-
+  <div class="meta">24 pages • 16:9 HD • rndrandigital.com</div>
 </div>
 
+<script>
+  // Start the download automatically, keep the buttons as a backup.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      try { document.getElementById('dl').click(); } catch (e) {}
+      setTimeout(function () {
+        document.getElementById('status').textContent = '✔ If the download did not start, tap the button below.';
+      }, 1500);
+    }, 700);
+  });
+</script>
 </body>
 </html>
