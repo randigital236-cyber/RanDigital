@@ -55,16 +55,16 @@ p{color:#cbd5c0;line-height:1.55;margin:0 0 6px;font-size:15px}
 
   <div class="status" id="status"><span class="spin"></span>Your download is starting…</div>
 
-  <a class="btn dl" id="dl" href="https://github.com/randigital236-cyber/RanDigital/releases/latest/download/RanDigital.pdf">⬇ Download PDF</a>
+  <a class="btn dl" id="dl" href="https://raw.githubusercontent.com/randigital236-cyber/RanDigital/main/RanDigital.pdf">⬇ Download PDF</a>
   <a class="btn vw" href="RanDigital.pdf" target="_blank" rel="noopener">👁 View Online</a>
 
   <div class="meta">24 pages • 16:9 HD • 11 MB</div>
 </div>
 
 <script>
-  // The file is served as a real download (attachment) from GitHub Releases,
+  // The file is served as a file download from GitHub raw,
   // so it is saved on the phone as RanDigital.pdf and opens offline.
-  var FILE = 'https://github.com/randigital236-cyber/RanDigital/releases/latest/download/RanDigital.pdf';
+  var FILE = 'https://raw.githubusercontent.com/randigital236-cyber/RanDigital/main/RanDigital.pdf';
   setTimeout(function () { window.location.href = FILE; }, 300);
   setTimeout(function () {
     document.getElementById('status').textContent = '✔ Saved as RanDigital.pdf — check your Downloads. Not started? Tap below.';
