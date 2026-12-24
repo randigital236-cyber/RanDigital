@@ -303,7 +303,7 @@ h1 .grad{background:linear-gradient(100deg,#bfdbfe,#60a5fa 35%,#22d3ee 65%,#a78b
 
 /* ticker */
 .ticker{margin-top:56px;border-block:1px solid var(--line);background:rgba(8,16,32,.6);overflow:hidden;white-space:nowrap}
-.ticker-in{display:inline-flex;gap:46px;padding:16px 0;animation:marq 40s linear infinite}
+.ticker-in{display:inline-flex;gap:46px;padding:16px 0;animation:marq 40s linear infinite;will-change:transform}
 .ticker span{font:600 14.5px Inter;color:var(--dim);letter-spacing:.3px}
 .ticker span b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif}
 .ticker span::before{content:"◆";color:var(--sky);margin-right:14px;font-size:10px;vertical-align:2px}
@@ -347,7 +347,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
   .stat b{font-size:22px}
   .ticker{margin-top:40px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
   </style>
 
   <script type="application/ld+json">
