@@ -408,7 +408,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
           <div class="cta">
             <a class="btn btn-pri" href="https://pancakeswap.finance/swap?chain=bsc&amp;outputCurrency=0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">Buy on PancakeSwap</a>
             <a class="btn btn-ghost" href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">View on BscScan</a>
-            <a class="btn btn-ghost" href="#docs">Whitepaper</a>
+            <a class="btn btn-ghost" href="whitepaper.html">Whitepaper</a>
           </div>
           <div class="ca" role="group" aria-label="Official contract address">
             <div>
@@ -526,7 +526,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
           </div>
           <div class="alloc">
             <div class="al"><i style="background:#3b82f6"></i><div><b>Staking rewards reserve</b><small>Paid out to stakers on the staking platform</small></div><span>7,000 <em>35%</em></span></div>
-            <div class="al"><i style="background:#22d3ee"></i><div><b>Liquidity-provider rewards</b><small>Held in the LP Locker contract · <span id="lpLive">live balance loading…</span></small></div><span>2,000 <em>10%</em></span></div>
+            <div class="al"><i style="background:#22d3ee"></i><div><b>Liquidity-provider rewards</b><small>Fixed reward pool for liquidity providers · rewards end once 2,000 RND has been distributed</small></div><span>2,000 <em>10%</em></span></div>
             <div class="al"><i style="background:#a78bfa"></i><div><b>PancakeSwap liquidity</b><small>RND in all PancakeSwap pools · <span id="poolLive">live balance loading…</span></small></div><span>≈ 2,800 <em>14%</em></span></div>
             <div class="al"><i style="background:#cbd5e1"></i><div><b>Community &amp; public holders</b><small>Held in users’ own wallets, freely bought, sold and sent</small></div><span>≈ 8,200 <em>41%</em></span></div>
             <p class="note">Allocation as reported by the project (December 2026). Pool and LP-reserve figures change with trading and payouts — the live balances above are read from BNB Smart Chain.</p>
@@ -585,7 +585,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
       <div class="wrap">
         <div class="head"><span class="eyebrow">06 · Roadmap</span><h2>Progress &amp; plans</h2><p>Planned items are goals, not promises. Listings depend on each platform’s own review.</p></div>
         <div class="road">
-          <div class="rm done"><span class="badge live">Done</span><h3>2026 · Foundation</h3><ul><li>RND deployed on BNB Smart Chain</li><li>RND / USDT trading on PancakeSwap</li><li>Official website, whitepaper &amp; presentation</li></ul></div>
+          <div class="rm done"><span class="badge live">Done</span><h3>2026 · Foundation</h3><ul><li>RND deployed on BNB Smart Chain</li><li>RND trading on PancakeSwap (V3 &amp; V2)</li><li>Official website, whitepaper &amp; presentation</li></ul></div>
           <div class="rm done"><span class="badge live">Done</span><h3>2026 · Platforms</h3><ul><li>Staking platform launched</li><li>Liquidity Protocol (LP Locker) launched</li><li>RND Rewards app launched</li><li>Account security upgrade (8-digit PIN)</li></ul></div>
           <div class="rm now"><span class="badge dev">In progress</span><h3>Now</h3><ul><li>CoinGecko &amp; CoinMarketCap applications</li><li>RND DEX development</li><li>RND Gaming development</li></ul></div>
           <div class="rm"><span class="badge plan">Planned</span><h3>2027</h3><ul><li>Partnerships &amp; new utility</li><li>Crypto card research</li><li>Exchange applications (no listing is guaranteed)</li></ul></div>
@@ -624,7 +624,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
       <div class="wrap">
         <div class="head"><span class="eyebrow">08 · Documents</span><h2>Docs &amp; resources</h2></div>
         <div class="grid-4">
-          <a class="card link doc" href="RND_Whitepaper.pdf" target="_blank" rel="noopener"><b>Whitepaper</b><small>PDF</small></a>
+          <a class="card link doc" href="whitepaper.html"><b>Whitepaper</b><small>Version 2.0 · Dec 2026</small></a>
           <a class="card link doc" href="pdf.html"><b>Presentation</b><small>RanDigital.pdf</small></a>
           <a class="card link doc" href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener"><b>Token on BscScan</b><small>Explorer</small></a>
           <a class="card link doc" href="https://github.com/randigital236-cyber/RanDigital" target="_blank" rel="noopener"><b>GitHub</b><small>Website source</small></a>
@@ -670,7 +670,7 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
         <a href="https://staking.rndrandigital.com/" target="_blank" rel="noopener">Staking</a>
         <a href="https://lp.rndrandigital.com/" target="_blank" rel="noopener">Liquidity</a>
         <a href="https://app.rndrandigital.com/" target="_blank" rel="noopener">Rewards</a>
-        <a href="RND_Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a>
+        <a href="whitepaper.html">Whitepaper</a>
         <a href="pdf.html">Presentation</a>
       </div>
     </div>
@@ -848,11 +848,6 @@ h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;
     }).catch(function () {
       $('liveNote').textContent = 'Live data could not be loaded right now. Please check BscScan or GeckoTerminal.';
     });
-
-    // LP rewards reserve (RND held by the LP Locker contract)
-    bal(CFG.token, CFG.lpLocker).then(function (b) {
-      $('lpLive').textContent = 'live: ' + fmt(units(big(b), 18), 2) + ' RND';
-    }).catch(function () { $('lpLive').textContent = 'see BscScan'; });
 
     // contract owner
     call(CFG.token, '0x8da5cb5b').then(function (o) {
