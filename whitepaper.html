@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ran Digital (RND) Whitepaper | v2.0 · December 2026</title>
+  <meta name="description" content="Official whitepaper of Ran Digital (RND), a BEP-20 utility token on BNB Smart Chain with a fixed supply of 20,000 RND.">
+  <link rel="canonical" href="https://rndrandigital.com/whitepaper.html">
+  <meta property="og:title" content="Ran Digital (RND) Whitepaper">
+  <meta property="og:description" content="Token details, allocation, ecosystem, security and roadmap of Ran Digital (RND).">
+  <meta property="og:url" content="https://rndrandigital.com/whitepaper.html">
+  <meta property="og:image" content="https://rndrandigital.com/RND_LOG0.png">
+  <link rel="icon" type="image/png" href="RND_LOG0.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#040814;--panel:#0c1628;--line:rgba(148,178,230,.16);--text:#eaf1ff;--dim:#b3c1da;--muted:#8193b3;--sky:#4da3ff;--cyan:#22d3ee;--ok:#34d399;--warn:#fbbf24}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 500px at 85% -10%,rgba(37,99,235,.28),transparent 60%),radial-gradient(600px 400px at -10% 60%,rgba(14,116,144,.14),transparent 60%)}
+    a{color:var(--sky);text-decoration:none}
+    a:hover{text-decoration:underline}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;word-break:break-all;color:#fff}
+    .top{position:sticky;top:0;z-index:10;background:rgba(4,8,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top-in{width:min(1100px,100% - 40px);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--text);font:700 17px "Space Grotesk",Inter,sans-serif}
+    .brand:hover{text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .acts{display:flex;gap:8px}
+    .btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:12px;font:600 14px Inter;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer}
+    .btn:hover{text-decoration:none;border-color:rgba(77,163,255,.5)}
+    .btn.pri{background:linear-gradient(135deg,#60a5fa,#2563eb);border-color:transparent}
+    .layout{width:min(1100px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:44px;padding:44px 0 70px}
+    .toc{position:sticky;top:90px;align-self:start;font-size:14px}
+    .toc b{display:block;font:700 12px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .toc a{display:block;color:var(--dim);padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+    .toc a:hover{color:#fff;border-left-color:var(--sky);text-decoration:none}
+    .cover{display:flex;align-items:center;gap:26px;padding:34px;border-radius:26px;background:linear-gradient(135deg,rgba(29,78,216,.35),rgba(12,22,40,.9));border:1px solid rgba(96,165,250,.3);margin-bottom:40px}
+    .cover img{width:120px;height:120px;border-radius:50%;filter:drop-shadow(0 16px 40px rgba(37,99,235,.6))}
+    .cover small{font:700 12px Inter;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan)}
+    h1{font:700 clamp(30px,4.4vw,46px)/1.1 "Space Grotesk",Inter,sans-serif;margin:6px 0 8px}
+    .cover p{color:var(--dim)}
+    h2{font:700 26px/1.25 "Space Grotesk",Inter,sans-serif;margin:46px 0 14px;padding-top:6px;scroll-margin-top:90px}
+    h2 span{color:var(--sky);margin-right:10px}
+    h3{font:700 18px "Space Grotesk",Inter,sans-serif;margin:24px 0 8px}
+    p{color:var(--dim);margin-bottom:12px}
+    p b,li b{color:#fff}
+    ul{margin:0 0 14px 0;padding-left:22px;color:var(--dim)}
+    li{margin-bottom:6px}
+    table{width:100%;border-collapse:collapse;margin:10px 0 16px;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+    th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+    tr:last-child th,tr:last-child td{border-bottom:0}
+    thead th{background:rgba(77,163,255,.1);color:#fff;font-weight:700}
+    tbody th{color:var(--muted);font-weight:600;width:210px}
+    td{color:var(--text)}
+    .box{padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin:12px 0 18px}
+    .box.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 18px}
+    .card{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+    .card h3{margin-top:6px}
+    .card p{font-size:14.5px;margin:0}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font:700 11px Inter;letter-spacing:.8px;text-transform:uppercase}
+    .live{background:rgba(52,211,153,.14);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+    .dev{background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+    .meta{font-size:13px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+    main{min-width:0}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}.grid{grid-template-columns:1fr}}
+    @media (max-width:560px){.cover{flex-direction:column;text-align:center;padding:26px}.acts .btn:not(.pri){display:none}tbody th{width:auto}th,td{padding:10px 12px;font-size:14px}table{display:block;overflow-x:auto}}
+    @media print{
+      body{background:#fff;color:#111}
+      body::before,.top,.toc{display:none}
+      .layout{display:block;width:100%;padding:0}
+      p,ul,td,li,.cover p{color:#222}
+      h1,h2,h3,p b,li b,code{color:#000}
+      h2 span{color:#1d4ed8}
+      table,.box,.card,.cover{background:#fff;border-color:#ccd;box-shadow:none}
+      thead th{background:#eef3ff;color:#000}
+      tbody th{color:#444}
+      .cover{border:1px solid #ccd}
+      h2{break-after:avoid}
+      table,.card,.box{break-inside:avoid}
+      a{color:#1d4ed8}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/"><img src="RND_LOG0.png" alt="Ran Digital (RND) logo"> Ran Digital</a>
+      <div class="acts">
+        <a class="btn" href="/">← Website</a>
+        <button class="btn pri" onclick="window.print()">Download PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <b>Contents</b>
+      <a href="#s1">1. Summary</a>
+      <a href="#s2">2. Token details</a>
+      <a href="#s3">3. Allocation</a>
+      <a href="#s4">4. Ecosystem</a>
+      <a href="#s5">5. Staking Platform</a>
+      <a href="#s6">6. Liquidity Protocol</a>
+      <a href="#s7">7. RND Rewards app</a>
+      <a href="#s8">8. Security</a>
+      <a href="#s9">9. Transparency</a>
+      <a href="#s10">10. Roadmap</a>
+      <a href="#s11">11. Team</a>
+      <a href="#s12">12. Risks</a>
+      <a href="#s13">13. Official links</a>
+    </nav>
+
+    <main>
+      <section class="cover">
+        <img src="RND_LOG0.png" alt="">
+        <div>
+          <small>Whitepaper · Version 2.0 · December 2026</small>
+          <h1>Ran Digital (RND)</h1>
+          <p>A BEP-20 utility token on BNB Smart Chain with a fixed supply of 20,000 RND, powering staking, liquidity-provider rewards and community rewards.</p>
+        </div>
+      </section>
+
+      <h2 id="s1"><span>1.</span>Summary</h2>
+      <p>Ran Digital (RND) is a BEP-20 token on BNB Smart Chain. The total supply is <b>fixed at 20,000 RND</b>, which can be checked by anyone on BscScan. RND is used as the reward and utility token across the Ran Digital platforms.</p>
+      <p>Three platforms are live today: the <b>Staking Platform</b>, the <b>Liquidity Protocol</b> (LP rewards) and the <b>RND Rewards app</b>. RND trades on <b>PancakeSwap</b>, where the main pool is RND / BNB (PancakeSwap V3), with an RND / USDT pool on PancakeSwap V2.</p>
+      <p>This document describes how the token and the platforms work today. Products that are still in development are clearly marked as such.</p>
+
+      <h2 id="s2"><span>2.</span>Token details</h2>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td>Ran Digital</td></tr>
+          <tr><th>Symbol</th><td>RND</td></tr>
+          <tr><th>Network</th><td>BNB Smart Chain (BSC) · Chain ID 56</td></tr>
+          <tr><th>Standard</th><td>BEP-20</td></tr>
+          <tr><th>Decimals</th><td>18</td></tr>
+          <tr><th>Total supply</th><td>20,000 RND (fixed)</td></tr>
+          <tr><th>Contract address</th><td><code>0xcF1FbF18bE9202865bcf88E6349B9D207F75942d</code></td></tr>
+          <tr><th>Explorer</th><td><a href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">bscscan.com/token/0xcF1F…942d</a></td></tr>
+          <tr><th>Trading</th><td>PancakeSwap V3 (RND / BNB, main pool) and PancakeSwap V2 (RND / USDT)</td></tr>
+        </tbody>
+      </table>
+      <div class="box">Always compare the contract address with the official website <b>rndrandigital.com</b> before buying or sending RND. Live price, liquidity and pool data are shown on the website and are read directly from BNB Smart Chain.</div>
+
+      <h2 id="s3"><span>3.</span>Allocation</h2>
+      <p>The allocation below is as reported by the project in December 2026.</p>
+      <table>
+        <thead><tr><th>Allocation</th><th>Amount</th><th>Share</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><b>Staking rewards reserve</b></td><td>7,000 RND</td><td>35%</td><td>Rewards paid to users of the Staking Platform</td></tr>
+          <tr><td><b>Liquidity-provider rewards</b></td><td>2,000 RND</td><td>10%</td><td>Rewards for users who add liquidity through the Liquidity Protocol</td></tr>
+          <tr><td><b>PancakeSwap liquidity</b></td><td>≈ 2,800 RND</td><td>14%</td><td>RND paired in PancakeSwap pools so that RND can be traded</td></tr>
+          <tr><td><b>Community &amp; public holders</b></td><td>≈ 8,200 RND</td><td>41%</td><td>RND held in users' own wallets</td></tr>
+        </tbody>
+      </table>
+      <p>The reward reserves are kept in several separate wallets rather than one single wallet, to reduce operational risk. Funds are moved to the payout wallets as needed. Pool balances change with trading, and reserve balances change with payouts.</p>
+
+      <h2 id="s4"><span>4.</span>Ecosystem</h2>
+      <div class="grid">
+        <div class="card"><span class="badge live">Live</span><h3>Staking Platform</h3><p>staking.rndrandigital.com</p></div>
+        <div class="card"><span class="badge live">Live</span><h3>Liquidity Protocol</h3><p>lp.rndrandigital.com</p></div>
+        <div class="card"><span class="badge live">Live</span><h3>RND Rewards app</h3><p>app.rndrandigital.com</p></div>
+        <div class="card"><span class="badge dev">In development</span><h3>RND DEX</h3><p>A decentralised exchange interface for RND and BEP-20 pairs.</p></div>
+        <div class="card"><span class="badge dev">In development</span><h3>RND Gaming</h3><p>Web3 games that use RND for prizes and in-game items.</p></div>
+        <div class="card"><span class="badge dev">Research</span><h3>Crypto Card</h3><p>Research stage. Details only when confirmed.</p></div>
+      </div>
+
+      <h2 id="s5"><span>5.</span>Staking Platform</h2>
+      <p>The Staking Platform at <a href="https://staking.rndrandigital.com" target="_blank" rel="noopener">staking.rndrandigital.com</a> lets users buy a staking package and receive RND according to the plan rules.</p>
+      <ul>
+        <li><b>6-month plan</b> – from $10 to $50, available once per account, with daily release.</li>
+        <li><b>12-month and 18-month plans</b> – from $10, no upper limit, can be bought more than once.</li>
+        <li><b>Referral programme</b> – referral rewards across up to 10 levels, as configured on the platform.</li>
+        <li><b>Withdrawals</b> – sent to the user's own BEP-20 wallet. Each withdrawal and transfer is confirmed with the user's 8-digit PIN.</li>
+      </ul>
+      <p>The exact plan rates and referral percentages are shown inside the platform and may be updated by the project. Users should read the current terms on the platform before buying a package.</p>
+
+      <h2 id="s6"><span>6.</span>Liquidity Protocol</h2>
+      <p>The Liquidity Protocol at <a href="https://lp.rndrandigital.com" target="_blank" rel="noopener">lp.rndrandigital.com</a> rewards users who add RND + USDT liquidity on PancakeSwap V2 through an on-chain LP Locker contract.</p>
+      <ul>
+        <li><b>Reward</b> – 20 RND for each full step of $50 in RND plus $50 in USDT added.</li>
+        <li><b>Referral</b> – the direct referrer receives an extra 15% of the reward.</li>
+        <li><b>Lock period</b> – the liquidity position is locked for 180 days.</li>
+        <li><b>Non-custodial</b> – liquidity is added from the user's own wallet.</li>
+      </ul>
+      <p>LP Locker contract: <code>0x86b344c59e9cdfdf11a2becc43cd12d6d3be6e1d</code></p>
+
+      <h2 id="s7"><span>7.</span>RND Rewards app</h2>
+      <p>The RND Rewards app at <a href="https://app.rndrandigital.com" target="_blank" rel="noopener">app.rndrandigital.com</a> is a community programme that lets new users earn small amounts of RND.</p>
+      <table>
+        <thead><tr><th>Activity</th><th>Reward</th></tr></thead>
+        <tbody>
+          <tr><td>Joining</td><td>+1 RND</td></tr>
+          <tr><td>Inviting friends</td><td>+2 RND (level 1) · +1 RND (level 2)</td></tr>
+          <tr><td>Spin (every 8 hours)</td><td>0.12, 0.30 or 0.70 RND</td></tr>
+          <tr><td>Social tasks (Facebook and X)</td><td>+1 RND each; both are needed to unlock staking and withdrawal</td></tr>
+          <tr><td>Staking rewards in the app</td><td>Stake for 6 months for +20%, then released at 2% per day</td></tr>
+          <tr><td>Withdrawal</td><td>5 RND every 30 days</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="s8"><span>8.</span>Security</h2>
+      <ul>
+        <li><b>8-digit PIN</b> – required to log in and to confirm every withdrawal and transfer on the Staking Platform.</li>
+        <li><b>PIN recovery</b> – through a sign-in link sent to the user's registered email address.</li>
+        <li><b>Server-side processing</b> – balances, packages, transfers and withdrawals are processed by server functions, not by the user's browser.</li>
+        <li><b>Separate wallets</b> – reward funds are split across several wallets to limit the impact of any single incident.</li>
+        <li><b>Never share</b> – the team will never ask for a seed phrase, private key or PIN.</li>
+      </ul>
+      <div class="box warn">No independent security audit of the RND contract or the platforms has been published at the time of writing. A verified contract on BscScan is not the same as an audit.</div>
+
+      <h2 id="s9"><span>9.</span>Transparency</h2>
+      <ul>
+        <li>The total supply, holders, transfers and pool balances of RND are public on BscScan.</li>
+        <li>The official website reads price, liquidity, supply and contract owner directly from BNB Smart Chain instead of showing hand-typed numbers.</li>
+        <li>The website source is public on GitHub.</li>
+      </ul>
+
+      <h2 id="s10"><span>10.</span>Roadmap</h2>
+      <table>
+        <thead><tr><th>Stage</th><th>Items</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>2026 · Foundation</b></td><td>RND deployed on BNB Smart Chain; trading on PancakeSwap; official website, whitepaper and presentation</td><td>Done</td></tr>
+          <tr><td><b>2026 · Platforms</b></td><td>Staking Platform; Liquidity Protocol (LP Locker); RND Rewards app; 8-digit PIN security upgrade</td><td>Done</td></tr>
+          <tr><td><b>Now</b></td><td>CoinGecko and CoinMarketCap applications; RND DEX and RND Gaming development</td><td>In progress</td></tr>
+          <tr><td><b>2027</b></td><td>Partnerships and new utility; crypto card research; exchange applications</td><td>Planned</td></tr>
+        </tbody>
+      </table>
+      <p>Planned items are goals, not promises. Listings depend on each platform's own review, and no listing is guaranteed.</p>
+
+      <h2 id="s11"><span>11.</span>Team</h2>
+      <p>Ran Digital is built by a dedicated development team that works on the platforms every day. The team covers project leadership, blockchain development, platform development, security and operations, design and content, and community support.</p>
+      <p>Individual names are not published at this stage. This is not a claim that KYC has been completed. Listing platforms and partners can contact the team through the official channels in section 13.</p>
+
+      <h2 id="s12"><span>12.</span>Risks and disclaimer</h2>
+      <ul>
+        <li>Cryptocurrency prices are highly volatile. RND may lose some or all of its value.</li>
+        <li>Liquidity on decentralised exchanges can be low, which can cause large price movements.</li>
+        <li>Smart contracts and online platforms can contain errors or be attacked.</li>
+        <li>Rules for crypto assets differ between countries and may change.</li>
+      </ul>
+      <p>This whitepaper is for information only. It is not financial advice, an offer of securities, or a promise of profit, price or listing. Readers should do their own research and verify all information on-chain.</p>
+
+      <h2 id="s13"><span>13.</span>Official links</h2>
+      <table>
+        <tbody>
+          <tr><th>Website</th><td><a href="https://rndrandigital.com">rndrandigital.com</a></td></tr>
+          <tr><th>Staking</th><td><a href="https://staking.rndrandigital.com" target="_blank" rel="noopener">staking.rndrandigital.com</a></td></tr>
+          <tr><th>Liquidity</th><td><a href="https://lp.rndrandigital.com" target="_blank" rel="noopener">lp.rndrandigital.com</a></td></tr>
+          <tr><th>Rewards</th><td><a href="https://app.rndrandigital.com" target="_blank" rel="noopener">app.rndrandigital.com</a></td></tr>
+          <tr><th>Telegram</th><td><a href="https://t.me/RanDigitalOfficial" target="_blank" rel="noopener">t.me/RanDigitalOfficial</a></td></tr>
+          <tr><th>X (Twitter)</th><td><a href="https://x.com/RanDigitalRND" target="_blank" rel="noopener">x.com/RanDigitalRND</a></td></tr>
+          <tr><th>Facebook</th><td><a href="https://www.facebook.com/profile.php?id=61590396932149" target="_blank" rel="noopener">Ran Digital on Facebook</a></td></tr>
+          <tr><th>GitHub</th><td><a href="https://github.com/randigital236-cyber/RanDigital" target="_blank" rel="noopener">github.com/randigital236-cyber/RanDigital</a></td></tr>
+        </tbody>
+      </table>
+
+      <p class="meta">Ran Digital (RND) Whitepaper · Version 2.0 · December 2026 · This version replaces all earlier versions. © 2026 Ran Digital.</p>
+    </main>
+  </div>
+</body>
+</html>
