@@ -246,6 +246,108 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
 .safe{margin-top:22px}
 .brand img,.foot-brand img,.hero-art img{border-radius:50%}
 
+
+/* ===== v3 visual layer ===== */
+body{background:#040814}
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.orb.o1{width:620px;height:620px;background:#1d4ed8;top:-220px;right:-120px;animation:drift 18s ease-in-out infinite alternate}
+.orb.o2{width:520px;height:520px;background:#0e7490;top:40%;left:-260px;opacity:.28;animation:drift 22s ease-in-out infinite alternate-reverse}
+.orb.o3{width:420px;height:420px;background:#6d28d9;bottom:-200px;right:10%;opacity:.22;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
+.sec,.sec.alt{background:transparent}
+.sec.alt{background:linear-gradient(180deg,rgba(10,20,40,.0),rgba(10,22,46,.55) 20%,rgba(10,22,46,.55) 80%,rgba(10,20,40,0))}
+
+.nav{background:rgba(4,8,20,.6);transition:background .2s,box-shadow .2s}
+.nav.scrolled{background:rgba(4,8,20,.92);box-shadow:0 10px 40px -20px rgba(0,0,0,.9)}
+
+.hero{background:none;padding-bottom:10px;overflow:hidden}
+h1{font-size:clamp(44px,6.6vw,80px)}
+h1 .grad{background:linear-gradient(100deg,#bfdbfe,#60a5fa 35%,#22d3ee 65%,#a78bfa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.tag{background:linear-gradient(90deg,rgba(59,130,246,.16),rgba(34,211,238,.08));backdrop-filter:blur(6px)}
+.dot{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+
+.btn-pri{position:relative;overflow:hidden;background:linear-gradient(135deg,#60a5fa,#2563eb 55%,#1d4ed8);box-shadow:0 14px 40px -14px rgba(59,130,246,.95),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-pri::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.btn-ghost{background:rgba(255,255,255,.035);backdrop-filter:blur(8px)}
+
+.ca{background:linear-gradient(180deg,rgba(15,27,49,.85),rgba(12,22,40,.85));backdrop-filter:blur(10px)}
+
+/* coin art */
+.hero-art{min-height:440px}
+.coin{position:relative;width:min(400px,86%);aspect-ratio:1;animation:float 6s ease-in-out infinite}
+.coin img{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 30px 70px rgba(37,99,235,.55))}
+.coin::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.45),transparent 62%);z-index:-1}
+@keyframes float{50%{transform:translateY(-14px)}}
+.ring{width:min(500px,100%);border:1px solid rgba(96,165,250,.22)}
+.ring.r2{width:min(580px,118%);border:1px dashed rgba(96,165,250,.16);animation:spin 60s linear infinite}
+.ring.r1{animation:spin 30s linear infinite reverse}
+.ring.r1::after{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:#22d3ee;box-shadow:0 0 18px #22d3ee}
+.ring.r2::after{content:"";position:absolute;top:8%;right:16%;width:8px;height:8px;border-radius:50%;background:#a78bfa;box-shadow:0 0 16px #a78bfa}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-chip{position:absolute;padding:9px 14px;border-radius:14px;background:rgba(12,22,40,.78);border:1px solid var(--line2);backdrop-filter:blur(10px);font:600 13px Inter;color:#dbeafe;box-shadow:0 14px 40px -18px rgba(0,0,0,.9);white-space:nowrap}
+.float-chip b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif}
+.float-chip.c1{top:9%;left:0;animation:float 7s ease-in-out infinite}
+.float-chip.c2{bottom:14%;right:0;animation:float 8s ease-in-out infinite .8s}
+.float-chip.c3{bottom:4%;left:8%;animation:float 9s ease-in-out infinite 1.4s}
+
+/* stats */
+.stats{margin-top:30px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(17,30,56,.75),rgba(10,19,36,.75));backdrop-filter:blur(12px);border-color:rgba(120,160,255,.16)}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,#4da3ff,#22d3ee,transparent)}
+.stat b{font-size:30px;background:linear-gradient(180deg,#fff,#c7d7f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ticker */
+.ticker{margin-top:56px;border-block:1px solid var(--line);background:rgba(8,16,32,.6);overflow:hidden;white-space:nowrap}
+.ticker-in{display:inline-flex;gap:46px;padding:16px 0;animation:marq 40s linear infinite}
+.ticker span{font:600 14.5px Inter;color:var(--dim);letter-spacing:.3px}
+.ticker span b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif}
+.ticker span::before{content:"◆";color:var(--sky);margin-right:14px;font-size:10px;vertical-align:2px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* cards: gradient border + glow */
+.card,.steps li,.rm,.al,.table-card,.chart-card,details{background:linear-gradient(180deg,rgba(16,28,52,.78),rgba(10,18,34,.78));backdrop-filter:blur(10px);border-color:rgba(120,160,255,.14)}
+.card,.steps li,.rm{position:relative;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover,.steps li:hover,.rm:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.45);box-shadow:0 24px 60px -30px rgba(59,130,246,.75)}
+.ico{background:linear-gradient(135deg,rgba(59,130,246,.28),rgba(34,211,238,.12));border:1px solid rgba(96,165,250,.3);box-shadow:0 0 24px -6px rgba(59,130,246,.6)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,#4da3ff,#22d3ee);border-radius:2px}
+h2{background:linear-gradient(180deg,#fff,#cdd9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps li::before{background:linear-gradient(135deg,#60a5fa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.donut-wrap::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.25),transparent 65%);z-index:-1}
+
+/* pools list */
+.pools{display:grid;gap:6px}
+.pl{display:flex;justify-content:space-between;gap:14px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px}
+.pl span{font-weight:700;color:#fff;white-space:nowrap}
+
+/* track strip */
+.track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 40px;padding:30px 0 0}
+.track small{width:100%;text-align:center;font:600 12px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.track a{font:700 19px "Space Grotesk",Inter,sans-serif;color:#9fb3d6;opacity:.85;transition:color .2s,opacity .2s}
+.track a:hover{color:#fff;opacity:1;text-decoration:none}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .hero-art{min-height:330px}
+  .coin{width:min(250px,64%)}
+  .ring{width:min(320px,82%)}
+  .ring.r2{width:min(370px,96%)}
+  .float-chip{font-size:12px;padding:7px 11px}
+}
+@media (max-width:640px){
+  .float-chip.c3{display:none}
+  .stat b{font-size:22px}
+  .ticker{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none}}
   </style>
 
   <script type="application/ld+json">
@@ -267,6 +369,8 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
   </script>
 </head>
 <body>
+  <script>document.documentElement.classList.add("js")</script>
+  <div class="bg-fx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- ===== HEADER ===== -->
@@ -318,21 +422,26 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="ring"></div>
-          <img src="RND_LOG0.png" alt="" width="420" height="420">
+          <div class="ring r2"></div>
+          <div class="ring r1"></div>
+          <div class="coin"><img src="RND_LOG0.png" alt="" width="420" height="420"></div>
+          <div class="float-chip c1">BEP-20 · <b>BNB Chain</b></div>
+          <div class="float-chip c2">RND <b data-live-price>—</b></div>
+          <div class="float-chip c3">Supply <b>20,000</b></div>
         </div>
       </div>
 
       <!-- live stats -->
       <div class="wrap">
         <div class="stats" id="liveStats">
-          <div class="stat"><small>Price (USD)</small><b id="sPrice">—</b><span class="src">PancakeSwap pool · live</span></div>
-          <div class="stat"><small>Pool liquidity</small><b id="sLiq">—</b><span class="src">RND / USDT · live</span></div>
+          <div class="stat"><small>Price (USD)</small><b id="sPrice">—</b><span class="src" id="sPriceSrc">Main PancakeSwap pool · live</span></div>
+          <div class="stat"><small>Total liquidity</small><b id="sLiq">—</b><span class="src" id="sLiqSrc">PancakeSwap V2 + V3 · live</span></div>
           <div class="stat"><small>Total supply</small><b id="sSupply">20,000 RND</b><span class="src" id="sSupplySrc">Fixed · read on-chain</span></div>
           <div class="stat"><small>Fully diluted value</small><b id="sFdv">—</b><span class="src">Price × total supply</span></div>
         </div>
         <p class="note" id="liveNote">Figures are read directly from BNB Smart Chain in your browser. Always confirm on BscScan.</p>
       </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>RND <b data-live-price>—</b></span><span>BEP-20 on <b>BNB Smart Chain</b></span><span>Fixed supply <b>20,000 RND</b></span><span>Trading on <b>PancakeSwap V3 &amp; V2</b></span><span><b>Staking</b> platform live</span><span><b>LP rewards</b> live</span><span><b>RND Rewards</b> app live</span><span>Contract <b>0xcF1F…942d</b></span><span>RND <b data-live-price>—</b></span><span>BEP-20 on <b>BNB Smart Chain</b></span><span>Fixed supply <b>20,000 RND</b></span><span>Trading on <b>PancakeSwap V3 &amp; V2</b></span><span><b>Staking</b> platform live</span><span><b>LP rewards</b> live</span><span><b>RND Rewards</b> app live</span><span>Contract <b>0xcF1F…942d</b></span></div></div>
     </section>
 
     <!-- ===== ABOUT ===== -->
@@ -357,6 +466,12 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
           </article>
         </div>
       </div>
+    <div class="wrap track rv"><small>Trade &amp; track RND on</small>
+        <a href="https://pancakeswap.finance/swap?chain=bsc&amp;outputCurrency=0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">PancakeSwap</a>
+        <a href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">BscScan</a>
+        <a href="https://www.geckoterminal.com/bsc/tokens/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">GeckoTerminal</a>
+        <a href="https://dexscreener.com/bsc/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">DEX Screener</a>
+      </div>
     </section>
 
     <!-- ===== TOKEN DETAILS ===== -->
@@ -374,10 +489,11 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
               <tr><th>Total supply</th><td id="tSupply">20,000 RND (fixed)</td></tr>
               <tr><th>Contract</th><td><a class="addr" href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">0xcF1FbF18bE9202865bcf88E6349B9D207F75942d</a> <button class="ibtn sm" data-copy="0xcF1FbF18bE9202865bcf88E6349B9D207F75942d">Copy</button></td></tr>
               <tr><th>Contract owner</th><td id="tOwner"><span class="muted">Checking on-chain…</span></td></tr>
-              <tr><th>Main trading pair</th><td>RND / USDT on PancakeSwap · <a class="addr" href="https://bscscan.com/address/0xd6f291a4dbefa0ff99b07d247aa73ff7c20e9991" target="_blank" rel="noopener">0xd6f291a4…7c20e9991</a></td></tr>
+              <tr><th>Main trading pair</th><td id="tPair">RND / BNB · PancakeSwap V3 <span class="muted">(finding pool…)</span></td></tr>
+              <tr><th>Liquidity pools</th><td id="tPools" class="pools"><span class="muted">Reading pools on-chain…</span></td></tr>
               <tr><th>Market data</th><td class="chips">
-                <a href="https://www.geckoterminal.com/bsc/pools/0xd6f291a4dbefa0ff99b07d247aa73ff7c20e9991" target="_blank" rel="noopener">GeckoTerminal</a>
-                <a href="https://dexscreener.com/bsc/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">DEX Screener</a>
+                <a id="gtLink" href="https://www.geckoterminal.com/bsc/tokens/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">GeckoTerminal</a>
+                <a id="dsLink" href="https://dexscreener.com/bsc/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">DEX Screener</a>
                 <a href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d#balances" target="_blank" rel="noopener">Holders</a>
                 <a href="https://bscscan.com/token/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d#code" target="_blank" rel="noopener">Contract code</a>
               </td></tr>
@@ -385,7 +501,7 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
           </table>
         </div>
         <div class="chart-card">
-          <div class="chart-head"><h3>Live chart</h3><a href="https://www.geckoterminal.com/bsc/pools/0xd6f291a4dbefa0ff99b07d247aa73ff7c20e9991" target="_blank" rel="noopener">Open on GeckoTerminal ↗</a></div>
+          <div class="chart-head"><h3>Live chart</h3><a id="gtLink2" href="https://www.geckoterminal.com/bsc/tokens/0xcF1FbF18bE9202865bcf88E6349B9D207F75942d" target="_blank" rel="noopener">Open on GeckoTerminal ↗</a></div>
           <div class="chart" id="chartBox">
             <button class="btn btn-ghost" id="loadChart">Load live chart</button>
           </div>
@@ -411,7 +527,7 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
           <div class="alloc">
             <div class="al"><i style="background:#3b82f6"></i><div><b>Staking rewards reserve</b><small>Paid out to stakers on the staking platform</small></div><span>7,000 <em>35%</em></span></div>
             <div class="al"><i style="background:#22d3ee"></i><div><b>Liquidity-provider rewards</b><small>Held in the LP Locker contract · <span id="lpLive">live balance loading…</span></small></div><span>2,000 <em>10%</em></span></div>
-            <div class="al"><i style="background:#a78bfa"></i><div><b>PancakeSwap liquidity</b><small>RND in the RND / USDT pool · <span id="poolLive">live balance loading…</span></small></div><span>≈ 2,800 <em>14%</em></span></div>
+            <div class="al"><i style="background:#a78bfa"></i><div><b>PancakeSwap liquidity</b><small>RND in all PancakeSwap pools · <span id="poolLive">live balance loading…</span></small></div><span>≈ 2,800 <em>14%</em></span></div>
             <div class="al"><i style="background:#cbd5e1"></i><div><b>Community &amp; public holders</b><small>Held in users’ own wallets, freely bought, sold and sent</small></div><span>≈ 8,200 <em>41%</em></span></div>
             <p class="note">Allocation as reported by the project (December 2026). Pool and LP-reserve figures change with trading and payouts — the live balances above are read from BNB Smart Chain.</p>
           </div>
@@ -639,39 +755,102 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
   var short = function (a) { return a.slice(0, 6) + '…' + a.slice(-4); };
 
   /* ---------- live data ---------- */
+  var WBNB = '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c';
+  var V3_FACTORY = '0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865';   // PancakeSwap V3
+  var V2_FACTORY = '0xca143ce32fee1f7255ef5e2fdb7f4e6b8ad9ff0';   // PancakeSwap V2
+  var BNB_USDT_V2 = '0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae';  // WBNB / USDT reference pair
+  var soft = function (p) { return p.then(function (x) { return x; }, function () { return null; }); };
+  var addrOf = function (w) { return w && w.length >= 42 ? ('0x' + w.slice(-40)).toLowerCase() : ZERO; };
+  var mainPool = null;
+
+  function bal(tokenAddr, holder) { return call(tokenAddr, '0x70a08231' + pad(holder)); }
+
+  function findPools() {
+    var tk = CFG.token.toLowerCase(), list = [];
+    [100, 500, 2500, 10000].forEach(function (fee) {
+      [WBNB, CFG.usdt].forEach(function (o) {
+        list.push(soft(call(V3_FACTORY, '0x1698ee82' + pad(tk) + pad(o) + pad('0x' + fee.toString(16))))
+          .then(function (r) { return { v: 3, fee: fee, other: o, addr: addrOf(r) }; }));
+      });
+    });
+    list.push(soft(call(V2_FACTORY, '0xe6a43905' + pad(tk) + pad(WBNB))).then(function (r) { return { v: 2, other: WBNB, addr: addrOf(r) }; }));
+    list.push(Promise.resolve({ v: 2, other: CFG.usdt, addr: CFG.pair.toLowerCase() }));
+    return Promise.all(list).then(function (a) {
+      var seen = {};
+      return a.filter(function (p) { if (p.addr === ZERO || seen[p.addr]) return false; seen[p.addr] = 1; return true; });
+    });
+  }
+
+  function readPool(p, bnbUsd) {
+    var q = [soft(bal(CFG.token, p.addr)), soft(bal(p.other, p.addr)),
+             soft(call(p.addr, p.v === 3 ? '0x3850c7bd' : '0x0902f1ac'))];
+    return Promise.all(q).then(function (r) {
+      if (!r[0] || !r[1] || !r[2]) return null;
+      var rnd = units(big(r[0]), 18), oth = units(big(r[1]), 18);
+      var rndIsT0 = CFG.token.toLowerCase() < p.other.toLowerCase();
+      var inOther;                                         // price of 1 RND in the other token
+      if (p.v === 3) {
+        var s = Number(big(word(r[2], 0))) / Math.pow(2, 96), px = s * s;   // token1 per token0
+        inOther = rndIsT0 ? px : 1 / px;
+      } else {
+        var a0 = units(big(word(r[2], 0)), 18), a1 = units(big(word(r[2], 1)), 18);
+        inOther = rndIsT0 ? a1 / a0 : a0 / a1;
+      }
+      var otherUsd = p.other === WBNB ? bnbUsd : 1;
+      p.rnd = rnd; p.oth = oth; p.price = inOther * otherUsd;
+      p.liq = oth * otherUsd + rnd * p.price;
+      p.label = 'RND / ' + (p.other === WBNB ? 'BNB' : 'USDT') + ' · PancakeSwap V' + p.v + (p.v === 3 ? ' (' + (p.fee / 10000) + '%)' : '');
+      return isFinite(p.liq) && p.liq > 0 ? p : null;
+    });
+  }
+
+  function setPoolLinks(addr) {
+    ['gtLink', 'gtLink2'].forEach(function (id) { var a = $(id); if (a) a.href = 'https://www.geckoterminal.com/bsc/pools/' + addr; });
+    var d = $('dsLink'); if (d) d.href = 'https://dexscreener.com/bsc/' + addr;
+  }
+
   function loadLive() {
-    var dec = 18;
-    Promise.all([
-      call(CFG.token, '0x313ce567'),          // decimals()
-      call(CFG.token, '0x18160ddd')           // totalSupply()
-    ]).then(function (r) {
-      dec = Number(big(r[0]));
-      var supply = units(big(r[1]), dec);
-      var s = fmt(supply, 4) + ' RND';
-      $('sSupply').textContent = s;
-      $('sSupplySrc').textContent = 'Read from contract · live';
-      $('tSupply').textContent = s;
-      $('tDec').textContent = String(dec);
+    var supplyP = Promise.all([call(CFG.token, '0x313ce567'), call(CFG.token, '0x18160ddd')]).then(function (r) {
+      var dec = Number(big(r[0])), supply = units(big(r[1]), dec), s = fmt(supply, 4) + ' RND';
+      $('sSupply').textContent = s; $('sSupplySrc').textContent = 'Read from contract · live';
+      $('tSupply').textContent = s; $('tDec').textContent = String(dec);
       return supply;
-    }).then(function (supply) {
-      // pool
-      return Promise.all([call(CFG.pair, '0x0dfe1681'), call(CFG.pair, '0x0902f1ac')]).then(function (p) {
-        var t0 = ('0x' + p[0].slice(-40)).toLowerCase();
-        var r0 = big(word(p[1], 0)), r1 = big(word(p[1], 1));
-        var rndIsT0 = t0 === CFG.token.toLowerCase();
-        var rnd = units(rndIsT0 ? r0 : r1, dec), usdt = units(rndIsT0 ? r1 : r0, 18);
-        var price = rnd > 0 ? usdt / rnd : NaN;
-        $('sPrice').textContent = usd(price);
-        $('sLiq').textContent = usd(usdt * 2);
-        $('sFdv').textContent = isFinite(price) ? usd(price * supply) : '—';
-        $('poolLive').textContent = 'live: ' + fmt(rnd, 2) + ' RND';
+    }).catch(function () { return 20000; });
+
+    var bnbP = call(BNB_USDT_V2, '0x0902f1ac').then(function (r) {
+      var a0 = units(big(word(r, 0)), 18), a1 = units(big(word(r, 1)), 18);   // token0 = USDT, token1 = WBNB
+      return a0 / a1;
+    });
+
+    Promise.all([supplyP, bnbP, findPools()]).then(function (x) {
+      var supply = x[0], bnbUsd = x[1];
+      return Promise.all(x[2].map(function (p) { return readPool(p, bnbUsd); })).then(function (pools) {
+        pools = pools.filter(Boolean).sort(function (a, b) { return b.liq - a.liq; });
+        if (!pools.length) throw new Error('no pools');
+        var m = pools[0]; mainPool = m;
+        var totLiq = 0, totRnd = 0;
+        pools.forEach(function (p) { totLiq += p.liq; totRnd += p.rnd; });
+        $('sPrice').textContent = usd(m.price);
+        $('sPriceSrc').textContent = m.label.replace(' · ', ' · ').replace(/ \(.*\)/, '') + ' · live';
+        $('sLiq').textContent = usd(totLiq);
+        $('sLiqSrc').textContent = pools.length + ' PancakeSwap pools · live';
+        $('sFdv').textContent = usd(m.price * supply);
+        $('poolLive').textContent = 'live: ' + fmt(totRnd, 2) + ' RND';
+        var tp = $('tPair');
+        tp.innerHTML = m.label + ' · <a class="addr" target="_blank" rel="noopener" href="https://bscscan.com/address/' + m.addr + '">' + short(m.addr) + '</a>';
+        var rows = pools.map(function (p) {
+          return '<div class="pl"><a target="_blank" rel="noopener" href="https://bscscan.com/address/' + p.addr + '">' + p.label + '</a><span>' + usd(p.liq) + '</span></div>';
+        }).join('');
+        $('tPools').innerHTML = rows;
+        document.querySelectorAll('[data-live-price]').forEach(function (el) { el.textContent = usd(m.price); });
+        setPoolLinks(m.addr);
       });
     }).catch(function () {
       $('liveNote').textContent = 'Live data could not be loaded right now. Please check BscScan or GeckoTerminal.';
     });
 
     // LP rewards reserve (RND held by the LP Locker contract)
-    call(CFG.token, '0x70a08231' + pad(CFG.lpLocker)).then(function (b) {
+    bal(CFG.token, CFG.lpLocker).then(function (b) {
       $('lpLive').textContent = 'live: ' + fmt(units(big(b), 18), 2) + ' RND';
     }).catch(function () { $('lpLive').textContent = 'see BscScan'; });
 
@@ -727,12 +906,26 @@ details code{font-size:13.5px;word-break:break-all;color:#fff}
   var lc = $('loadChart');
   if (lc) lc.addEventListener('click', function () {
     var f = document.createElement('iframe');
-    f.src = 'https://www.geckoterminal.com/bsc/pools/' + CFG.pair + '?embed=1&info=0&swaps=0&theme=dark';
-    f.title = 'RND / USDT live chart (GeckoTerminal)';
+    f.src = 'https://www.geckoterminal.com/bsc/pools/' + (mainPool ? mainPool.addr : CFG.pair) + '?embed=1&info=0&swaps=0&theme=dark';
+    f.title = 'RND live chart (GeckoTerminal)';
     f.loading = 'lazy';
     f.setAttribute('allow', 'clipboard-write');
     $('chartBox').innerHTML = ''; $('chartBox').appendChild(f);
   });
+
+
+  var nav = $('top');
+  function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var rvSel = '.head, .card, .stat, .al, .steps li, .rm, .table-card, .chart-card, details, .donut-wrap, .sub-h';
+  var rvEls = document.querySelectorAll(rvSel);
+  if ('IntersectionObserver' in window) {
+    rvEls.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  }
 
   var yr = $('yr'); if (yr) yr.textContent = String(new Date().getFullYear());
 
