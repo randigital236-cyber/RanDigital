@@ -56,18 +56,20 @@ p{color:#cbd5c0;line-height:1.55;margin:0 0 6px;font-size:15px}
 
   <div class="status" id="status"><span class="spin"></span>Your download is starting…</div>
 
-  <a class="btn dl" id="dl" href="https://raw.githubusercontent.com/randigital236-cyber/RanDigital/main/RanDigital.pdf">⬇ Download PDF</a>
+  <a class="btn dl" id="dl" href="RanDigital.pdf" download="RanDigital.pdf">⬇ Download PDF</a>
   <a class="btn vw" href="RanDigital.pdf" target="_blank" rel="noopener">👁 View Online</a>
 
   <div class="meta">29 Pages • Professional HD Quality</div>
 </div>
 
 <script>
-  // The file is served from the GitHub main branch.
-  var FILE = 'https://raw.githubusercontent.com/randigital236-cyber/RanDigital/main/RanDigital.pdf';
-  setTimeout(function () { window.location.href = FILE; }, 300);
+  // Download the PDF from the same website without leaving the PDF page.
   setTimeout(function () {
-    document.getElementById('status').textContent = '✔ Saved as RanDigital.pdf — check your Downloads. Not started? Tap below.';
+    document.getElementById('dl').click();
+  }, 300);
+
+  setTimeout(function () {
+    document.getElementById('status').textContent = '✔ Download started — check your Downloads. Not started? Tap below.';
   }, 2500);
 </script>
 </body>
